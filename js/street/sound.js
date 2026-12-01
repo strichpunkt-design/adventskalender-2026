@@ -80,7 +80,7 @@ async function startLoop(my) {
     const c = ac();
     if (!loopBuf) loopBuf = await loopReady;
     if (!loopBuf || my !== gen || !playing) return;
-    const bus = c.createGain(); bus.gain.value = 0.0001; bus.gain.exponentialRampToValueAtTime(0.32, c.currentTime + 0.6); bus.connect(out);
+    const bus = c.createGain(); bus.gain.value = 0.0001; bus.gain.exponentialRampToValueAtTime(0.288, c.currentTime + 0.6); bus.connect(out);
     loopSrc = c.createBufferSource(); loopSrc.buffer = loopBuf; loopSrc.loop = true; loopSrc.connect(bus); loopSrc.start();
     loopSrc.bus = bus;
   } catch (e) { playing = false; }
@@ -114,7 +114,7 @@ const ready = fetch(new URL('sounds.json', DIR)).then(r => r.json()).then(m => {
   manifest = m;
   const mu = entry(m.music);
   if (mu && mu.loopTo) { loopCfg = mu; loopReady = decode(mu.file).then(buildLoop).catch(() => null); }
-  else if (mu) { music = new Audio(new URL(mu.file, DIR)); music.loop = true; music.volume = 0.3; music.preload = 'auto'; }
+  else if (mu) { music = new Audio(new URL(mu.file, DIR)); music.loop = true; music.volume = 0.27; music.preload = 'auto'; }
   for (const k of NAMES) {
     const e = entry(m[k]);
     if (e) clips[k] = decode(e.file).then(buf => ({ buf, from: e.from || 0, len: e.for })).catch(() => null);
