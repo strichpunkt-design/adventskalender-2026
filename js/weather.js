@@ -64,7 +64,7 @@ export function geolocate(lang, fallbackName) {
 // Sun with a few clouds counts as sunny; overcast only when the sky is really covered.
 // Models often call a sky with thin high cloud or haze "overcast" while the sun is out, so the measured
 // direct sunlight decides too: real sunshine on the ground counts as sunny.
-const kindOf = (c, cover = 100, sun = 0) => [71, 73, 75, 77, 85, 86].includes(c) ? 'snowy' : c >= 51 ? 'rainy' : (c <= 2 || cover < 60 || sun >= 90) ? 'sunny' : 'cloudy';
+const kindOf = (c, cover = 100, sun = 0) => [71, 73, 75, 77, 85, 86].includes(c) ? 'snowy' : c >= 51 ? 'rainy' : (cover < 50 || sun >= 150 || (c <= 1 && cover < 70)) ? 'sunny' : 'cloudy';
 
 export async function refresh() {
   const l = getLoc();
