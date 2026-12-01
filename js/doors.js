@@ -64,6 +64,14 @@ export function doorTypes({ wall, onCleanup }) {
       // The playlist itself, playable right here (Spotify's own player); the button opens it in Spotify to add songs.
       const id = (d.spotify.match(/playlist\/([A-Za-z0-9]+)/) || [])[1];
       if (id) el.append(h('iframe', { class: 'spotify', src: `https://open.spotify.com/embed/playlist/${id}?utm_source=generator`, height: 152, loading: 'lazy', allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture', title: 'Spotify' }));
+      // Try the Spotify app first (spotify: link); if nothing takes over within a moment, open the web player instead.
+      if (id) a.addEventListener('click', e => {
+        e.preventDefault();
+        let left = false; const gone = () => { left = true; };
+        addEventListener('blur', gone, { once: true }); document.addEventListener('visibilitychange', gone, { once: true });
+        location.href = 'spotify:playlist:' + id;
+        setTimeout(() => { removeEventListener('blur', gone); document.removeEventListener('visibilitychange', gone); if (!left) window.open(d.spotify, '_blank', 'noopener'); }, 1200);
+      });
       el.append(h('div', { class: 'row', style: 'margin:14px 0 4px' }, a));
     },
 
