@@ -55,8 +55,8 @@ const D = [
             en: ['Our shared Christmas playlist on Spotify: everyone gets to add a favourite song. Open the playlist and add yours.'] } },
   // 2 · Wed
   { type: 'anim', anim: 'snowman', kicker: FACT, title: { de: 'Über 12 Millionen', en: 'Over 12 million' },
-    body: { de: ['So viele Pakete hat DHL in Deutschland an einem einzigen Tag Anfang Dezember 2024 sortiert. Doppelt so viele wie an einem normalen Tag.', 'Unser erstes Türchen kommt ohne Zustellung aus.'],
-            en: ['That’s how many parcels DHL sorted in Germany on a single day in early December 2024. Twice as many as on a normal day.', 'Our first door needs no delivery.'] } },
+    body: { de: ['So viele Pakete hat DHL in Deutschland an einem einzigen Tag Anfang Dezember 2024 sortiert. Doppelt so viele wie an einem normalen Tag.', 'Dieses Türchen kommt ohne Zustellung aus.'],
+            en: ['That’s how many parcels DHL sorted in Germany on a single day in early December 2024. Twice as many as on a normal day.', 'This door needs no delivery.'] } },
   // 3 · Thu
   { type: 'quiz', qi: 1, kicker: QUIZ, title: { de: 'Wie nennen sich die Einbrecher Harry und Marv in „Kevin – Allein zu Haus“ selbst?', en: 'What do burglars Harry and Marv call themselves in “Home Alone”?' },
     q: { options: { de: ['Die nassen Banditen', 'Die klebrigen Banditen', 'Die Weihnachtsknacker'], en: ['The Wet Bandits', 'The Sticky Bandits', 'The Christmas Crackers'] }, ok: 0,
