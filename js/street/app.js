@@ -16,7 +16,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const demo = new URLSearchParams(location.search).has('demo');
 const state = {
   lang: localStorage.sp_lang || 'de',
-  opened: new Set(demo ? [1, 2, 3, 5, 6, 8, 10] : JSON.parse(localStorage.sp_opened || '[]')),
+  // Preview links (?preview=…) never remember opened doors, so testing doesn't spoil the real calendar.
+  opened: new Set(demo ? [1, 2, 3, 5, 6, 8, 10] : qs.get('preview') ? [] : JSON.parse(localStorage.sp_opened || '[]')),
   today: today(), focus: 0, card: 0, busy: false,
 };
 // ?preview=14 pretends it is December 14; ?preview=all unlocks everything.
@@ -302,7 +303,7 @@ async function tapHouse(n) {
     if (Math.abs(walkX(n) - cam.x) * cam.z > vw * 0.3 || cam.z !== baseZ()) await walkTo(n);
     if (!state.opened.has(n)) {
       // Shutters swing, the house hops, its windows light up one by one.
-      state.opened.add(n); if (!demo) localStorage.sp_opened = JSON.stringify([...state.opened]);
+      state.opened.add(n); if (!demo && !qs.get('preview')) localStorage.sp_opened = JSON.stringify([...state.opened]);
       if (navigator.vibrate) navigator.vibrate([12, 60, 20]);
       sfx.play('open');
       paint(); replay(e, 'pop');
