@@ -21,7 +21,7 @@ async function client() {
 export async function list(door) {
   if (!isShared) return local().filter(p => p.door === door);
   const c = await client();
-  const { data, error } = await c.from('posts').select('id,door,name,kind,body,url,image,created_at').eq('door', door).order('created_at', { ascending: false }).limit(300);
+  const { data, error } = await c.from('posts').select('id,door,name,kind,body,url,image,created_at').eq('door', door).neq('kind', 'open').order('created_at', { ascending: false }).limit(300);
   if (error) throw error;
   return data;
 }
@@ -50,6 +50,13 @@ export async function presence() {
   return out;
 }
 
+// Anonymous visit counter: one row per browser per day, no name, no other data.
+export async function visit(door) {
+  if (!isShared) return;
+  const day = new Date().toISOString().slice(0, 10);
+  try { if (localStorage.sp_visit === day) return; localStorage.sp_visit = day; } catch (e) { return; }
+  try { const c = await client(); await c.from('posts').insert({ id: uuid(), door, name: 'Anonym', kind: 'open', body: 'visit', token: uuid() }); } catch (e) {}
+}
 export async function add(door, { kind = 'text', body = '', url = '', image = null }) {
   const name = (localStorage.sp_name || 'Anonym').slice(0, 24);
   const id = uuid();

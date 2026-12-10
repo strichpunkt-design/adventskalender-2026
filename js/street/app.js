@@ -465,3 +465,8 @@ if (state.today === 24 && state.opened.has(24)) document.body.classList.add('fin
     s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 55}%;--o:${(.35 + Math.random() * .55).toFixed(2)};--d:${(2.5 + Math.random() * 4).toFixed(1)}s;--dl:-${(Math.random() * 6).toFixed(1)}s;--z:${big ? 3 : 1.5 + Math.random()}px`;
     box.append(s); }
   $('#sky').prepend(box); }
+
+// Anonymous visit counter (real visits only, not preview or demo links): one row per browser per day.
+if (!demo && !qs.get('preview') && !/localhost|127\.0\.0\.1/.test(location.hostname)) {
+  const now = new Date(); if (now.getMonth() === 11) store.visit(Math.min(24, now.getDate()));
+}
