@@ -24,7 +24,7 @@ const TXT = {
   back: ['← Kalender', '← Calendar'], new: ['Neues Plätzchen', 'New cookie'], new_s: ['Neu', 'New'], all_s: ['Alle', 'All'], undo: ['Rückgängig', 'Undo'], all: ['Alle Plätzchen', 'All cookies'],
   hint: ['Belag nach oben aufs Plätzchen ziehen. Einzelne Stücke lassen sich verschieben.', 'Drag a topping up onto the cookie. You can move single pieces too.'], loading: ['Ofen heizt vor …', 'Preheating the oven …'],
   v_top: ['Von oben', 'From above'], v_angle: ['Schräg', 'Angled'], v_flat: ['Flach', 'Low'], v_corner: ['Ecke', 'Corner'],
-  done: ['Fertig', 'Done'], shoot: ['Foto', 'Photo'], more: ['Weiter verzieren', 'Keep decorating'], pick: ['Welches Plätzchen?', 'Which cookie?'],
+  done: ['Fertig', 'Done'], dl: ['Herunterladen ↓', 'Download ↓'], shoot: ['Foto', 'Photo'], more: ['Weiter verzieren', 'Keep decorating'], pick: ['Welches Plätzchen?', 'Which cookie?'],
   yours: ['Dein Plätzchen', 'Your cookie'], post: ['An die Pinnwand', 'Pin it to the wall'], name: ['Dein Vorname', 'Your first name'],
   posted: ['Hängt an der Pinnwand', 'It’s on the wall'], no: ['Plätzchen Nr.', 'Cookie no.'], count: [n => `${n} Plätzchen bisher`, n => `${n} cookies so far`],
   empty: ['Noch keine Plätzchen. Deins wäre das erste.', 'No cookies yet. Yours could be the first.'], err: ['Hat nicht geklappt. Nochmal?', 'That didn’t work. Try again?'],
@@ -541,7 +541,7 @@ $('#shoot').onclick = () => {
   const out = document.createElement('canvas'); out.width = out.height = 1080;
   out.getContext('2d').drawImage(canvas, (f.left - r.left) * pr, (f.top - r.top) * pr, f.width * pr, f.height * pr, 0, 0, 1080, 1080);
   out.toBlob(b => {
-    shotBlob = b; $('#shot').src = URL.createObjectURL(b);
+    shotBlob = b; $('#shot').src = $('#dl').href = URL.createObjectURL(b);
     $('#resTitle').textContent = t('yours'); $('#resMeta').textContent = ''; $('#err').hidden = true;
     const nm = $('#name'); nm.hidden = !!ls('sp_name'); nm.placeholder = t('name');
     $('#post').hidden = false; $('#post').disabled = false; $('#post').textContent = t('post'); $('#retake').textContent = t('more'); $('#again').hidden = true;

@@ -147,7 +147,13 @@ export function doorTypes({ wall, onCleanup }) {
         const wrap = el.closest('.t-plaetzchen') || el.parentNode;
         const box = h('div', { class: 'pz-zoom', onclick: e => { if (e.target === box || e.target.classList.contains('x')) box.remove(); } },
           h('figure', {}, h('button', { type: 'button', class: 'x', 'aria-label': 'Schließen' }, '×'), h('img', { src: p.image, alt: '' }),
-            h('figcaption', {}, h('b', {}, `${L({ de: 'Plätzchen Nr.', en: 'Cookie no.' })} ${String(i + 1).padStart(4, '0')}`), h('span', {}, p.name))));
+            h('figcaption', {}, h('b', {}, `${L({ de: 'Plätzchen Nr.', en: 'Cookie no.' })} ${String(i + 1).padStart(4, '0')}`), h('span', {}, p.name),
+              h('button', { type: 'button', class: 'dl', onclick: async e => {
+                // The photo lives on another origin, so fetch it and save it as a local file.
+                const nm = `plaetzchen-${String(i + 1).padStart(4, '0')}.jpg`;
+                try { const u = URL.createObjectURL(await (await fetch(p.image)).blob()); const a = h('a', { href: u, download: nm }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+                catch (err) { window.open(p.image, '_blank', 'noopener'); }
+              } }, L({ de: 'Herunterladen ↓', en: 'Download ↓' })))));
         wrap.append(box);
       };
       const refresh = live(d.n, posts => {
