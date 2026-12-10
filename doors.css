@@ -506,3 +506,6 @@ a.btn{text-decoration:none}
 .bfast2.fill .bf-clock .bf-ring{animation-duration:6s}
 .c-head .stage.art-pretzel~.tag,.c-head:has(.art-pretzel) .tag,.c-head:has(.art-pretzel) .count{z-index:5;position:absolute}
 .bfast2.fill .bf-clock{display:none}
+/* door 10, wide screens: the gingerbread man walks the right half, in front of the jars, never behind the recipe card */
+@media (min-width:900px){.kitchen .ginger{z-index:4;animation-name:g-walk-r}.kitchen .ginger .bob{color:#000}}
+@keyframes g-walk-r{0%{left:50%}46%{left:calc(96% - 84px)}50%{left:calc(96% - 84px)}96%{left:50%}100%{left:50%}}
