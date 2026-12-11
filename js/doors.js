@@ -142,12 +142,26 @@ export function doorTypes({ wall, onCleanup }) {
         go.addEventListener('click', e => { e.preventDefault(); const f = frame(); f.className = 'pz-frame'; (el.closest('.t-plaetzchen') || el.parentNode).append(f); });
         el.append(h('div', { class: 'row' }, go), count, grid);
       }
+      // Hearts: one per person per cookie (a 'vote' row), not on your own cookie.
+      let hearts = {};
+      const heart = p => {
+        const key = 'pz-heart-' + p.id, own = store.isMine(p.id), on = !!ls.get(key), n = hearts[p.id] || 0;
+        const b = h('button', { type: 'button', class: 'pz-heart' + (on ? ' on' : ''), disabled: own || on ? true : null,
+          'aria-label': L({ de: 'Gefällt mir', en: 'Like' }), title: own ? L({ de: 'Dein eigenes Plätzchen', en: 'Your own cookie' }) : '',
+          onclick: async e => {
+            e.stopPropagation(); if (own || ls.get(key)) return;
+            ls.set(key, '1'); hearts[p.id] = n + 1;
+            document.querySelectorAll(`.pz-heart[data-id="${p.id}"]`).forEach(x => { x.classList.add('on', 'pop'); x.disabled = true; x.lastChild.textContent = String(n + 1); });
+            try { await store.add(d.n, { kind: 'vote', body: 'heart:' + p.id }); } catch (x) { ls.del(key); }
+          } }, h('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 22" width="15" height="14"><path d="M12 20.5 2.8 11.6A5.6 5.6 0 0 1 12 4.3a5.6 5.6 0 0 1 9.2 7.3Z" fill="var(--hf,none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>' }), h('span', {}, String(n)));
+        b.dataset.id = p.id; return b;
+      };
       // A cookie from the tin, big, over the card.
       const zoom = (p, i) => {
         const wrap = el.closest('.t-plaetzchen') || el.parentNode;
         const box = h('div', { class: 'pz-zoom', onclick: e => { if (e.target === box || e.target.classList.contains('x')) box.remove(); } },
           h('figure', {}, h('button', { type: 'button', class: 'x', 'aria-label': 'Schließen' }, '×'), h('img', { src: p.image, alt: '' }),
-            h('figcaption', {}, h('b', {}, `${L({ de: 'Plätzchen Nr.', en: 'Cookie no.' })} ${String(i + 1).padStart(4, '0')}`), h('span', {}, p.name),
+            h('figcaption', {}, h('b', {}, `${L({ de: 'Plätzchen Nr.', en: 'Cookie no.' })} ${String(i + 1).padStart(4, '0')}`), h('span', {}, p.name), heart(p),
               h('button', { type: 'button', class: 'dl', onclick: async e => {
                 // The photo lives on another origin, so fetch it and save it as a local file.
                 const nm = `plaetzchen-${String(i + 1).padStart(4, '0')}.jpg`;
@@ -158,11 +172,12 @@ export function doorTypes({ wall, onCleanup }) {
       };
       const refresh = live(d.n, posts => {
         const list = posts.filter(p => p.kind === 'image' && p.body === 'plaetzchen').reverse();   // oldest first: numbers stay
+        hearts = {}; for (const p of posts) if (p.kind === 'vote' && p.body.startsWith('heart:')) { const id = p.body.slice(6); hearts[id] = (hearts[id] || 0) + 1; }
         count.textContent = list.length ? L({ de: `${list.length} Plätzchen in der Dose`, en: `${list.length} cookies in the tin` }) : L({ de: 'Die Dose ist noch leer. Deins wäre das erste.', en: 'The tin is still empty. Yours could be the first.' });
         if (list.length) pic.src = list[list.length - 1].image;
         grid.replaceChildren(...list.map((p, i) => [p, i]).reverse().slice(0, 60).map(([p, i]) =>
           h('figure', { tabindex: 0, role: 'button', onclick: () => zoom(p, i), onkeydown: e => { if (e.key === 'Enter') zoom(p, i); } },
-            h('img', { src: p.image, alt: '', loading: 'lazy' }), h('figcaption', {}, h('b', {}, `Nr. ${String(i + 1).padStart(4, '0')}`), ' ' + p.name))));
+            h('img', { src: p.image, alt: '', loading: 'lazy' }), h('figcaption', {}, h('b', {}, `Nr. ${String(i + 1).padStart(4, '0')}`), ' ' + p.name, heart(p)))));
       });
     },
 

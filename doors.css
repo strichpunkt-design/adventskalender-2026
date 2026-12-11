@@ -510,3 +510,13 @@ a.btn{text-decoration:none}
 @media (min-width:900px){.kitchen .ginger{z-index:4;animation-name:g-walk-r}.kitchen .ginger .bob{color:#000}}
 @keyframes g-walk-r{0%{left:50%}46%{left:calc(96% - 84px)}50%{left:calc(96% - 84px)}96%{left:50%}100%{left:50%}}
 .pz-zoom figcaption{align-items:center;flex-wrap:wrap}.pz-zoom .dl{margin-left:auto;font:inherit;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border-radius:99px;box-shadow:inset 0 0 0 2px currentColor;background:none;color:inherit;cursor:pointer}
+/* door 11: hearts on the cookies */
+.pz-heart{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:3px 9px;border-radius:99px;background:none;color:inherit;font:inherit;font-size:12px;font-weight:700;box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer;line-height:1.2}
+.pz-heart:disabled{cursor:default}
+.pz-heart:not(.on):disabled{opacity:.45}
+.pz-heart.pop span:first-child{animation:pz-pop .4s ease-out}
+@keyframes pz-pop{40%{transform:scale(1.6)}}
+.pz-heart span:first-child{display:inline-block}
+.pz-zoom figcaption .pz-heart{margin-left:auto}.pz-zoom figcaption .pz-heart+.dl{margin-left:0}
+.pz-grid figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.pz-grid figcaption .pz-heart{margin-top:2px}
+.pz-heart span:first-child svg{display:block}.pz-heart.on{--hf:currentColor}.pz-heart:not(:disabled):hover{--hf:currentColor}
