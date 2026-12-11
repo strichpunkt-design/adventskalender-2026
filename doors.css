@@ -520,3 +520,11 @@ a.btn{text-decoration:none}
 .pz-zoom figcaption .pz-heart{margin-left:auto}.pz-zoom figcaption .pz-heart+.dl{margin-left:0}
 .pz-grid figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.pz-grid figcaption .pz-heart{margin-top:2px}
 .pz-heart span:first-child svg{display:block}.pz-heart.on{--hf:currentColor}.pz-heart:not(:disabled):hover{--hf:currentColor}
+/* hearts sit inside the cookie photo, small and quiet */
+.pz-pic{position:relative}
+.pz-pic img{display:block;width:100%}
+.pz-pic .pz-heart{position:absolute;right:6px;bottom:6px;margin:0;padding:2px 7px 2px 6px;gap:3px;font-size:11px;color:#000;background:rgba(255,255,255,.72);box-shadow:none;backdrop-filter:blur(4px);opacity:.85}
+.pz-pic .pz-heart svg{width:12px;height:11px}
+.pz-pic .pz-heart:not(.on):disabled{opacity:.5}
+.pz-zoom .pz-pic .pz-heart{right:10px;bottom:10px;font-size:13px;padding:4px 10px 4px 8px}
+.pz-zoom .pz-pic .pz-heart svg{width:15px;height:14px}

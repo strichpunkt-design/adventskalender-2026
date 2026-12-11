@@ -160,8 +160,8 @@ export function doorTypes({ wall, onCleanup }) {
       const zoom = (p, i) => {
         const wrap = el.closest('.t-plaetzchen') || el.parentNode;
         const box = h('div', { class: 'pz-zoom', onclick: e => { if (e.target === box || e.target.classList.contains('x')) box.remove(); } },
-          h('figure', {}, h('button', { type: 'button', class: 'x', 'aria-label': 'Schließen' }, '×'), h('img', { src: p.image, alt: '' }),
-            h('figcaption', {}, h('b', {}, `${L({ de: 'Plätzchen Nr.', en: 'Cookie no.' })} ${String(i + 1).padStart(4, '0')}`), h('span', {}, p.name), heart(p),
+          h('figure', {}, h('button', { type: 'button', class: 'x', 'aria-label': 'Schließen' }, '×'), h('div', { class: 'pz-pic' }, h('img', { src: p.image, alt: '' }), heart(p)),
+            h('figcaption', {}, h('b', {}, `${L({ de: 'Plätzchen Nr.', en: 'Cookie no.' })} ${String(i + 1).padStart(4, '0')}`), h('span', {}, p.name),
               h('button', { type: 'button', class: 'dl', onclick: async e => {
                 // The photo lives on another origin, so fetch it and save it as a local file.
                 const nm = `plaetzchen-${String(i + 1).padStart(4, '0')}.jpg`;
@@ -177,7 +177,7 @@ export function doorTypes({ wall, onCleanup }) {
         if (list.length) pic.src = list[list.length - 1].image;
         grid.replaceChildren(...list.map((p, i) => [p, i]).reverse().slice(0, 60).map(([p, i]) =>
           h('figure', { tabindex: 0, role: 'button', onclick: () => zoom(p, i), onkeydown: e => { if (e.key === 'Enter') zoom(p, i); } },
-            h('img', { src: p.image, alt: '', loading: 'lazy' }), h('figcaption', {}, h('b', {}, `Nr. ${String(i + 1).padStart(4, '0')}`), ' ' + p.name, heart(p)))));
+            h('div', { class: 'pz-pic' }, h('img', { src: p.image, alt: '', loading: 'lazy' }), heart(p)), h('figcaption', {}, h('b', {}, `Nr. ${String(i + 1).padStart(4, '0')}`), ' ' + p.name))));
       });
     },
 

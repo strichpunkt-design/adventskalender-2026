@@ -102,13 +102,13 @@ export function initLife({ world, houses, els, GROUND, W, state, view }) {
     art('santa').then(html => { santa.innerHTML = html; prepare(santa.querySelector('svg'), 'santa'); });
     roof = santa;
     const cycle = () => {
-      const on = state.today === 24 && !document.hidden;
+      const on = state.today >= 23 && !document.hidden;
       const up = on && !santa.classList.contains('up') && !flying;   // never while the sleigh is in the sky
       santa.classList.toggle('up', up); e.classList.toggle('santa-on', up);
       if (up) sfx.play('santa');
       setTimeout(cycle, up ? 6500 : on ? 2600 : 5000);
     };
-    if (still) santa.classList.toggle('up', state.today === 24); else setTimeout(cycle, 1500);
+    if (still) santa.classList.toggle('up', state.today >= 23); else setTimeout(cycle, 1500);
   }
   if (still) return { sync() {}, poke() {}, party() {} };
 
@@ -131,9 +131,9 @@ export function initLife({ world, houses, els, GROUND, W, state, view }) {
     setTimeout(() => el.remove(), 1100);
   }
   async function spawnWalker() {
-    // Santa walks only from the 20th to the 23rd, and only when he is nowhere else to be seen.
-    // On the 24th he belongs on the roof.
-    const v = view(), santaFree = state.today >= 20 && state.today <= 23 && !santaSeen();
+    // Santa walks only from the 17th to the 22nd, and only when he is nowhere else to be seen.
+    // On the 23rd and 24th he belongs on the roof.
+    const v = view(), santaFree = state.today >= 17 && state.today <= 22 && !santaSeen();
     const pool = santaFree ? [...WALKERS, ['santa', 165, 50, 1, 2]] : WALKERS;
     const [key, h, speed, face] = pick(pool.flatMap(w => Array(w[4]).fill(w)));
     const doors = doorsInView(), roll = Math.random();
@@ -219,8 +219,8 @@ export function initLife({ world, houses, els, GROUND, W, state, view }) {
     if ((spawnIn -= dt) <= 0) {
       spawnIn = 1.5 + Math.random() * 2;
       const max = 1 + Math.floor(state.today / 8);
-      // The sleigh is a rare sighting; on the 24th it keeps coming back.
-      if (!document.hidden && now - lastFly > (state.today === 24 ? 25000 : 70000) && Math.random() < 0.12) flyby();
+      // The sleigh is rare at first and comes by more and more often until the 24th.
+      if (!document.hidden && now - lastFly > 90000 - Math.min(24, state.today) * 2700 && Math.random() < 0.06 + state.today * 0.006) flyby();
       if (!state.card && !document.hidden && actors.length < max && Math.random() < 0.4) {
         spawnWalker();
       }
