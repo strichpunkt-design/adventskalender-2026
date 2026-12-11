@@ -217,11 +217,13 @@ export function initLife({ world, houses, els, GROUND, W, state, view }) {
     }
     // Rare on purpose, and a little busier as the 24th comes closer.
     if ((spawnIn -= dt) <= 0) {
-      spawnIn = 1.5 + Math.random() * 2;
-      const max = 1 + Math.floor(state.today / 8);
+      // Quiet at the start of December, busier every day; from the 20th up to 5–6 at once.
+      const day = Math.min(24, Math.max(1, state.today));
+      spawnIn = (4 - day * 0.12) + Math.random() * (3 - day * 0.09);
+      const max = day >= 24 ? 6 : day >= 20 ? 5 : 1 + Math.floor(day / 6);
       // The sleigh is rare at first and comes by more and more often until the 24th.
       if (!document.hidden && now - lastFly > 90000 - Math.min(24, state.today) * 2700 && Math.random() < 0.06 + state.today * 0.006) flyby();
-      if (!state.card && !document.hidden && actors.length < max && Math.random() < 0.4) {
+      if (!state.card && !document.hidden && actors.length < max && Math.random() < 0.3 + day * 0.025) {
         spawnWalker();
       }
     }
